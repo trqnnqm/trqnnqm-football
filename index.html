@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRQNNQM FOOTBALL — Thông báo chuyển tên miền</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #12233f 0%, #070b14 60%, #03050a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Hiệu ứng nền nhẹ */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.14), transparent 35%),
+        radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.14), transparent 35%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+
+    /* Các màn intro */
+    .intro-step {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.92) translateY(16px);
+      filter: blur(8px);
+      pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease;
+    }
+
+    .intro-step.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+
+    .intro-step.exit {
+      opacity: 0;
+      transform: scale(1.06) translateY(-12px);
+      filter: blur(6px);
+    }
+
+    .intro-title {
+      font-size: clamp(2.1rem, 7vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .brand-game {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 32px rgba(56, 189, 248, 0.35);
+    }
+
+    .brand-football {
+      background: linear-gradient(135deg, #34d399, #22c55e, #a3e635);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 32px rgba(52, 211, 153, 0.35);
+    }
+
+    .intro-sub {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    /* Hộp thông báo cuối */
+    .notice-card {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 24px;
+      padding: 40px 28px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .notice-card.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      margin-bottom: 18px;
+    }
+
+    .notice-card h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .notice-card p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .domain-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1rem;
+      color: #34d399;
+      margin-bottom: 26px;
+      word-break: break-all;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.5);
+    }
+
+    .btn-secondary {
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.7);
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(51, 65, 85, 0.85);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <main class="container">
+    <!-- Intro 1: TRQNNQM GAME -->
+    <section id="step1" class="intro-step">
+      <div class="intro-title brand-game">TRQNNQM GAME</div>
+      <div class="intro-sub">Presents</div>
+    </section>
+
+    <!-- Intro 2: TRQNNQM FOOTBALL -->
+    <section id="step2" class="intro-step">
+      <div class="intro-title brand-football">TRQNNQM FOOTBALL</div>
+      <div class="intro-sub">Notice</div>
+    </section>
+
+    <!-- Thông báo cuối -->
+    <section id="notice" class="notice-card">
+      <div class="badge">Thông báo quan trọng</div>
+      <h1>Trò chơi hiện đã ngừng cập nhật</h1>
+      <p>
+        Phiên bản tại địa chỉ này đã ngừng cập nhật. Vui lòng chuyển sang tên miền mới để tiếp tục trải nghiệm:
+      </p>
+      <div class="domain-box">trqnnqmfootball.pages.dev</div>
+      <div class="actions">
+        <a class="btn-primary" href="https://trqnnqmfootball.pages.dev">
+          Chuyển sang tên miền mới →
+        </a>
+        <button id="replayBtn" class="btn-secondary" type="button">Xem lại intro</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const notice = document.getElementById('notice');
+    const replayBtn = document.getElementById('replayBtn');
+
+    let timers = [];
+
+    function clearTimers() {
+      timers.forEach((id) => clearTimeout(id));
+      timers = [];
+    }
+
+    function playIntro() {
+      clearTimers();
+
+      // Reset trạng thái
+      step1.className = 'intro-step';
+      step2.className = 'intro-step';
+      notice.className = 'notice-card';
+
+      // Bước 1: Hiện TRQNNQM GAME
+      timers.push(setTimeout(() => {
+        step1.classList.add('active');
+      }, 150));
+
+      // Ẩn bước 1, hiện TRQNNQM FOOTBALL
+      timers.push(setTimeout(() => {
+        step1.classList.remove('active');
+        step1.classList.add('exit');
+      }, 2200));
+
+      timers.push(setTimeout(() => {
+        step2.classList.add('active');
+      }, 2600));
+
+      // Ẩn bước 2, hiện thông báo
+      timers.push(setTimeout(() => {
+        step2.classList.remove('active');
+        step2.classList.add('exit');
+      }, 4800));
+
+      timers.push(setTimeout(() => {
+        notice.classList.add('active');
+      }, 5200));
+    }
+
+    replayBtn.addEventListener('click', playIntro);
+    playIntro();
+  </script>
+</body>
+</html>
